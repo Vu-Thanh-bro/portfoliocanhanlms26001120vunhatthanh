@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Kỹ thuật số — Vũ Nhật Thành | ĐHQG Hà Nội</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #7DD3FC;
+      --sky-mid: #E0F2FE;
+      --sky-horizon: #F0F9FF;
+      --ocean-surface: #0284C7;
+      --ocean-mid: #0369A1;
+      --ocean-deep: #0C4A6E;
+      --ocean-abyss: #082F49;
+
+      --text-main: #0F172A;
+      --text-muted: #334155;
+      --text-on-ocean: #F8FAFC;
+      --text-on-ocean-muted: rgba(248, 250, 252, 0.88);
+
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 20px 50px -15px rgba(12, 74, 110, 0.24);
+      --ocean-card-bg: rgba(255, 255, 255, 0.14);
+      --ocean-card-border: rgba(255, 255, 255, 0.28);
+
+      --accent: #0284C7;
+      --accent-strong: #0369A1;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --cloud-opacity: 0.78;
+      --sun-glow: rgba(255, 255, 255, 0.72);
+      --meter-bg: rgba(12, 74, 110, 0.18);
+      --meter-thumb: #0284C7;
+      --bird-stroke: rgba(15, 23, 42, 0.8);
+    }
+
+    [data-theme="golden"] {
+      --sky-top: #FDBA74;
+      --sky-mid: #FED7AA;
+      --sky-horizon: #FEF3C7;
+      --ocean-surface: #0369A1;
+      --ocean-mid: #0C4A6E;
+      --ocean-deep: #082F49;
+      --ocean-abyss: #041C2C;
+
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --text-on-ocean: #FFFBEB;
+      --text-on-ocean-muted: rgba(255, 251, 235, 0.9);
+
+      --glass-bg: rgba(255, 251, 235, 0.8);
+      --glass-border: rgba(254, 243, 199, 0.82);
+      --glass-shadow: 0 20px 50px -15px rgba(124, 45, 18, 0.28);
+      --ocean-card-bg: rgba(255, 251, 235, 0.12);
+      --ocean-card-border: rgba(253, 230, 138, 0.32);
+
+      --accent: #EA580C;
+      --accent-strong: #C2410C;
+      --accent-soft: rgba(234, 88, 12, 0.15);
+      --cloud-opacity: 0.62;
+      --sun-glow: rgba(253, 224, 71, 0.68);
+      --meter-bg: rgba(255, 251, 235, 0.24);
+      --meter-thumb: #FB923C;
+      --bird-stroke: rgba(67, 20, 7, 0.84);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(
+        180deg,
+        var(--sky-top) 0%,
+        var(--sky-mid) 21%,
+        var(--sky-horizon) 33%,
+        var(--ocean-surface) 44%,
+        var(--ocean-mid) 68%,
+        var(--ocean-deep) 86%,
+        var(--ocean-abyss) 100%
+      );
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.8s ease, color 0.4s ease;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      width: min(1140px, calc(100% - 32px)); z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-main); font-weight: 700; font-size: 0.92rem; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--ocean-deep)); color: #fff; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+    .brand span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.88rem; padding: 7px 14px; border-radius: 999px; transition: all 0.25s ease; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn { border: none; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.84rem; padding: 8px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease; text-decoration: none; }
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.65); color: var(--text-main); border: 1px solid rgba(15, 23, 42, 0.08); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.94); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); color: #fff; box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.55); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    /* Depth Meter */
+    .depth-meter { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border-radius: 999px; background: rgba(8, 47, 73, 0.38); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; font-size: 0.72rem; font-weight: 700; }
+    .depth-track { position: relative; width: 4px; height: 130px; border-radius: 999px; background: var(--meter-bg); overflow: hidden; }
+    .depth-fill { position: absolute; top: 0; left: 0; width: 100%; height: 0%; border-radius: 999px; background: linear-gradient(180deg, #38BDF8, var(--meter-thumb)); transition: height 0.12s linear; }
+
+    /* Sky atmosphere & decorations */
+    .sky-layer { position: relative; padding: 112px 24px 64px; overflow: hidden; }
+    .sun-orb { position: absolute; top: 82px; right: 9%; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, #FFFBEB 0%, var(--sun-glow) 45%, transparent 72%); filter: blur(4px); pointer-events: none; animation: sunPulse 7s ease-in-out infinite; }
+    .sun-rays { position: absolute; top: -40px; right: 2%; width: 620px; height: 620px; background: repeating-conic-gradient(from 0deg at 80% 20%, rgba(255, 255, 255, 0.18) 0deg 6deg, transparent 6deg 20deg); mask-image: radial-gradient(circle at 80% 20%, #000 0%, transparent 72%); -webkit-mask-image: radial-gradient(circle at 80% 20%, #000 0%, transparent 72%); pointer-events: none; animation: slowSpin 95s linear infinite; }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sunPulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+
+    .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: var(--cloud-opacity); filter: blur(1px); pointer-events: none; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+    .cloud-1 { width: 185px; height: 52px; top: 110px; left: -195px; animation: driftCloud 44s linear infinite; }
+    .cloud-1::before { width: 80px; height: 80px; top: -38px; left: 26px; }
+    .cloud-1::after { width: 62px; height: 62px; top: -24px; left: 90px; }
+    .cloud-2 { width: 140px; height: 40px; top: 208px; left: -170px; transform: scale(0.84); animation: driftCloud 58s linear -19s infinite; }
+    .cloud-2::before { width: 58px; height: 58px; top: -26px; left: 20px; }
+    .cloud-2::after { width: 46px; height: 46px; top: -18px; left: 66px; }
+    .cloud-3 { width: 165px; height: 44px; top: 342px; left: -200px; transform: scale(0.75); animation: driftCloud 66s linear -33s infinite; }
+    .cloud-3::before { width: 66px; height: 66px; top: -30px; left: 24px; }
+    .cloud-3::after { width: 50px; height: 50px; top: -20px; left: 82px; }
+    .cloud-4 { width: 125px; height: 34px; top: 470px; left: -160px; transform: scale(0.68); animation: driftCloud 74s linear -47s infinite; }
+    .cloud-4::before { width: 50px; height: 50px; top: -22px; left: 18px; }
+    .cloud-4::after { width: 38px; height: 38px; top: -15px; left: 58px; }
+    @keyframes driftCloud { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 420px)); } }
+
+    .sky-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .sparkle { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); box-shadow: 0 0 14px #fff; animation: twinkle var(--tdur, 3.2s) ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { transform: scale(0.5); opacity: 0.3; } 50% { transform: scale(1.35); opacity: 1; } }
+
+    .bird-flock { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+    .bird { position: absolute; left: -110px; width: var(--size, 52px); height: calc(var(--size, 52px) * 0.56); filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.18)); animation: flyAcross var(--dur, 24s) linear var(--delay, 0s) infinite; }
+    .bird svg { width: 100%; height: 100%; overflow: visible; animation: bobbing 2.6s ease-in-out infinite; }
+    .bird .wing-left { transform-box: fill-box; transform-origin: 42px 20px; animation: flapLeft var(--flap, 0.72s) ease-in-out infinite alternate; }
+    .bird .wing-right { transform-box: fill-box; transform-origin: 42px 20px; animation: flapRight var(--flap, 0.72s) ease-in-out infinite alternate; }
+    @keyframes flyAcross { 0% { transform: translate3d(-12vw, 0, 0); } 50% { transform: translate3d(56vw, -22px, 0); } 100% { transform: translate3d(118vw, 10px, 0); } }
+    @keyframes bobbing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes flapLeft { 0% { transform: rotate(-22deg) scaleY(0.75); } 100% { transform: rotate(24deg) scaleY(1.12); } }
+    @keyframes flapRight { 0% { transform: rotate(22deg) scaleY(0.75); } 100% { transform: rotate(-24deg) scaleY(1.12); } }
+
+    .lighthouse { position: absolute; right: 5%; bottom: 18px; width: 62px; height: 124px; pointer-events: none; z-index: 3; opacity: 0.9; }
+    .lighthouse-beam { position: absolute; top: 14px; right: 26px; width: 240px; height: 46px; background: linear-gradient(90deg, rgba(255, 251, 235, 0.5), transparent); transform-origin: right center; clip-path: polygon(100% 35%, 0 0, 0 100%, 100% 65%); animation: beamSweep 8s ease-in-out infinite alternate; pointer-events: none; }
+    @keyframes beamSweep { from { transform: rotate(-14deg); opacity: 0.35; } to { transform: rotate(12deg); opacity: 0.82; } }
+
+    .sailboat { position: absolute; bottom: 18px; left: -120px; width: 74px; height: 58px; pointer-events: none; z-index: 4; opacity: 0.86; animation: sailDrift 46s linear infinite; }
+    @keyframes sailDrift { 0% { transform: translate3d(-10vw, 0, 0) rotate(-1.5deg); } 50% { transform: translate3d(55vw, -4px, 0) rotate(1.5deg); } 100% { transform: translate3d(115vw, 0, 0) rotate(-1deg); } }
+
+    .container { width: min(1120px, 100%); margin: 0 auto; position: relative; z-index: 3; }
+
+    .glass-card {
+      position: relative; background: var(--glass-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border); border-radius: 28px; box-shadow: var(--glass-shadow);
+    }
+
+    .corner-ribbon {
+      position: absolute; top: 16px; right: 18px; padding: 5px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--accent), #38BDF8); color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.5);
+    }
+
+    /* Cover */
+    .cover-page { min-height: calc(100vh - 144px); display: flex; align-items: center; justify-content: center; margin-bottom: 44px; }
+    .cover-card { width: 100%; padding: 72px 42px; text-align: center; overflow: hidden; }
+    .cover-halo { position: absolute; inset: -40%; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.45), transparent 60%); pointer-events: none; }
+    .cover-wave-accent { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; opacity: 0.5; pointer-events: none; }
+    .cover-kicker { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 0.84rem; margin-bottom: 18px; }
+    .cover-title { position: relative; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800; margin-bottom: 16px; }
+    .cover-subtitle { position: relative; font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; color: var(--accent-strong); margin-bottom: 30px; }
+    .cover-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; z-index: 2; }
+
+    /* Hero / About */
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1.05fr; gap: 28px; align-items: start; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 0.8rem; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; margin-bottom: 14px; }
+    .hero-lead { font-size: 1.03rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 22px; }
+    .objective-box { padding: 20px 22px; border-radius: 20px; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.78); margin-bottom: 20px; }
+    .objective-box h2 { font-size: 1rem; font-weight: 800; color: var(--accent-strong); margin-bottom: 8px; }
+    .objective-box p { font-size: 0.94rem; line-height: 1.65; color: var(--text-main); }
+    .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .goal-card { padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, 0.66); border: 1px solid rgba(255, 255, 255, 0.8); }
+    .goal-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--accent-strong); margin-bottom: 6px; }
+    .goal-card p { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); }
+
+    /* Prominent Student Spotlight Card */
+    .profile-card { padding: 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+    .spotlight-banner {
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(135deg, #082F49 0%, var(--accent) 55%, #38BDF8 100%);
+      padding: 16px; box-shadow: 0 18px 34px -12px rgba(8, 47, 73, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .spotlight-photo-box {
+      position: relative; width: 100%; height: 270px; border-radius: 18px; overflow: hidden;
+      background: rgba(4, 28, 44, 0.45); cursor: zoom-in;
+    }
+    .spotlight-photo-box img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+      transition: transform 0.35s ease;
+    }
+    .spotlight-photo-box:hover img { transform: scale(1.03); }
+    .spotlight-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 12px; color: #fff;
+    }
+    .profile-name { font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
+    .profile-role { font-size: 0.88rem; opacity: 0.9; margin-top: 2px; }
+
+    .info-list { display: grid; gap: 9px; }
+    .info-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.64); font-size: 0.88rem; }
+    .info-label { color: var(--text-muted); font-weight: 600; flex-shrink: 0; }
+    .info-value { font-weight: 700; text-align: right; color: var(--text-main); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-strong); }
+    .metrics-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .metric-box { padding: 14px 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.7); text-align: center; }
+    .metric-val { font-size: 1.25rem; font-weight: 800; color: var(--accent-strong); }
+    .metric-lbl { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Waves */
+    .wave-divider { position: relative; width: 100%; height: 128px; overflow: hidden; margin-top: -12px; }
+    .wave-divider svg { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+    .wave-back { animation: waveMove 18s linear infinite; opacity: 0.45; }
+    .wave-mid { animation: waveMove 13s linear reverse infinite; opacity: 0.7; }
+    .wave-front { animation: waveMove 9s linear infinite; opacity: 0.96; }
+    @keyframes waveMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Ocean Projects & Summary Sections */
+    .ocean-section, .summary-section { position: relative; color: var(--text-on-ocean); overflow: hidden; }
+    .ocean-section { padding: 72px 24px 116px; }
+    .summary-section { padding: 24px 24px 108px; }
+    .shimmer-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.65; }
+    .sea-ripples { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.18) 0 2px, transparent 3px), radial-gradient(circle at 76% 42%, rgba(186, 230, 253, 0.2) 0 3px, transparent 4px), radial-gradient(circle at 42% 78%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px); background-size: 250px 200px; animation: rippleDrift 14s ease-in-out infinite alternate; }
+    @keyframes rippleDrift { from { transform: translateX(-18px) translateY(0); } to { transform: translateX(18px) translateY(-14px); } }
+
+    /* Fish, Jellyfish, Starfish */
+    .fish-school { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .fish { position: absolute; width: var(--size, 64px); height: calc(var(--size, 64px) * 0.56); filter: drop-shadow(0 6px 12px rgba(4, 28, 44, 0.28)); opacity: 0.92; }
+    .fish.swim-right { left: -130px; animation: swimRight var(--dur, 22s) linear var(--delay, 0s) infinite; }
+    .fish.swim-left { right: -130px; transform: scaleX(-1); animation: swimLeft var(--dur, 26s) linear var(--delay, 0s) infinite; }
+    .fish svg { width: 100%; height: 100%; overflow: visible; animation: fishWiggle var(--wiggle, 1.3s) ease-in-out infinite; }
+    .fish .tail { transform-box: fill-box; transform-origin: left center; animation: tailSwing var(--tail, 0.45s) ease-in-out infinite alternate; }
+    @keyframes swimRight { 0% { transform: translate3d(-10vw, 0, 0); } 50% { transform: translate3d(58vw, -18px, 0); } 100% { transform: translate3d(118vw, 12px, 0); } }
+    @keyframes swimLeft { 0% { transform: translate3d(10vw, 0, 0) scaleX(-1); } 50% { transform: translate3d(-58vw, 16px, 0) scaleX(-1); } 100% { transform: translate3d(-118vw, -10px, 0) scaleX(-1); } }
+    @keyframes fishWiggle { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+    @keyframes tailSwing { 0% { transform: rotate(-16deg); } 100% { transform: rotate(16deg); } }
+
+    .jellyfish { position: absolute; width: 46px; height: 64px; pointer-events: none; opacity: 0.65; animation: floatJelly var(--jdur, 11s) ease-in-out infinite; }
+    @keyframes floatJelly { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.08); } }
+
+    .seabed-decor { position: absolute; left: 0; right: 0; bottom: 0; height: 124px; pointer-events: none; opacity: 0.55; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 4%; }
+    .kelp { width: 15px; height: var(--h, 85px); border-radius: 999px 999px 0 0; background: linear-gradient(180deg, rgba(125, 211, 252, 0.82), rgba(12, 74, 110, 0.25)); transform-origin: bottom center; animation: swayKelp var(--spd, 5.5s) ease-in-out infinite alternate; }
+    .coral { width: 38px; height: 28px; border-radius: 28px 28px 4px 4px; background: rgba(251, 113, 133, 0.65); }
+    .starfish { font-size: 1.5rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25)); margin-bottom: 6px; }
+    @keyframes swayKelp { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 28px; }
+    .section-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; opacity: 0.88; margin-bottom: 6px; }
+    .section-title { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; }
+    .section-sub { color: var(--text-on-ocean-muted); max-width: 620px; line-height: 1.6; margin-top: 6px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .filter-btn { border: 1px solid rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.14); color: #fff; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.22s ease; }
+    .filter-btn:hover, .filter-btn.active { background: #fff; color: var(--ocean-deep); border-color: #fff; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-card { background: var(--ocean-card-bg); backdrop-filter: blur(14px); border: 1px solid var(--ocean-card-border); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: transform 0.28s ease, box-shadow 0.28s ease, background 0.28s ease; }
+    .project-card:hover { transform: translateY(-6px); background: rgba(255, 255, 255, 0.2); box-shadow: 0 22px 40px -18px rgba(4, 28, 44, 0.58); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .project-code { font-size: 0.78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
+    .project-cat { font-size: 0.78rem; opacity: 0.88; font-weight: 600; }
+    .project-title { font-size: 1.08rem; font-weight: 700; line-height: 1.38; margin-top: 10px; }
+    .project-module { font-size: 0.82rem; opacity: 0.84; margin-top: 4px; }
+    .project-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text-on-ocean-muted); margin-top: 10px; }
+
+    .media-thumb { position: relative; margin-top: 12px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(4, 28, 44, 0.35); }
+    .media-thumb img { width: 100%; height: 240px; object-fit: cover; display: block; cursor: zoom-in; }
+
+    .video-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.24); background: #041C2C; margin-top: 12px; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .drive-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #7DD3FC; font-weight: 700; font-size: 0.82rem; text-decoration: none; word-break: break-all; }
+    .drive-link:hover { text-decoration: underline; color: #BAE6FD; }
+    .project-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-glass { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255, 255, 255, 0.34); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.3); }
+
+    .summary-panel { padding: 34px; border-radius: 30px; background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.26); }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .summary-card { padding: 22px; border-radius: 22px; background: rgba(4, 28, 44, 0.3); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .summary-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; color: #BAE6FD; }
+    .summary-card p { font-size: 0.92rem; line-height: 1.68; color: var(--text-on-ocean-muted); }
+
+    .site-footer { position: relative; text-align: center; padding: 34px 24px 56px; color: rgba(248, 250, 252, 0.86); font-size: 0.86rem; }
+    .footer-wave { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; opacity: 0.38; pointer-events: none; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(4, 28, 44, 0.72); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: min(820px, 100%); max-height: 88vh; overflow-y: auto; background: #F8FAFC; color: var(--text-main); border-radius: 26px; padding: 28px; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.48); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+    .modal-close { width: 36px; height: 36px; border-radius: 50%; border: none; background: #E2E8F0; color: #0F172A; font-size: 1.1rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .modal-block { margin-bottom: 16px; }
+    .modal-block h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-strong); margin-bottom: 6px; }
+    .modal-block p { font-size: 0.94rem; line-height: 1.65; color: var(--text-muted); }
+    .modal-media img { width: 100%; border-radius: 16px; display: block; }
+    .modal-drive-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: #0369A1; font-weight: 700; text-decoration: none; word-break: break-all; }
+    .modal-drive-link:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .projects-grid, .summary-grid, .goals-grid { grid-template-columns: 1fr; }
+      .nav-links, .depth-meter, .lighthouse, .lighthouse-beam { display: none; }
+      .cover-page { min-height: auto; margin-bottom: 28px; }
+      .cover-card { padding: 44px 24px; }
+    }
+
+    @media print {
+      .site-header, .depth-meter, .filter-bar, .project-actions, .modal-backdrop, .wave-divider, .shimmer-canvas, .cover-actions, .bird-flock, .fish-school, .jellyfish, .sky-sparkles, .sun-rays, .sea-ripples, .footer-wave, .sailboat, .lighthouse, .lighthouse-beam, .seabed-decor, .corner-ribbon { display: none !important; }
+      body { background: #fff !important; color: #0F172A !important; }
+      .sky-layer { padding-top: 24px; }
+      .cover-page { min-height: auto; page-break-after: always; break-after: page; }
+      .glass-card, .project-card, .summary-card, .summary-panel { background: #fff !important; color: #0F172A !important; border: 1px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#cover">
+      <span class="brand-mark">VNT</span>
+      <span>Trường Đại học Khoa học Tự nhiên - ĐHQG Hà Nội</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="#cover" class="active">Trang bìa</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#projects">Dự án</a>
+      <a href="#summary">Tổng kết</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="themeToggle" aria-label="Đổi chế độ bầu trời">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Bình minh</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="printPdfBtn">Xuất PDF</button>
+    </div>
+  </header>
+
+  <aside class="depth-meter" aria-label="Độ sâu cuộn trang">
+    <span>0m</span>
+    <div class="depth-track"><div class="depth-fill" id="depthFill"></div></div>
+    <span id="depthText">0m</span>
+  </aside>
+
+  <section class="sky-layer">
+    <div class="sun-rays" aria-hidden="true"></div>
+    <div class="sun-orb" aria-hidden="true"></div>
+    <div class="sky-sparkles" aria-hidden="true">
+      <span class="sparkle" style="top: 14%; left: 16%; --tdur: 2.8s;"></span>
+      <span class="sparkle" style="top: 22%; left: 72%; --tdur: 3.6s;"></span>
+      <span class="sparkle" style="top: 38%; left: 28%; --tdur: 4.1s;"></span>
+      <span class="sparkle" style="top: 54%; left: 84%; --tdur: 3.1s;"></span>
+    </div>
+    <div class="cloud cloud-1" aria-hidden="true"></div>
+    <div class="cloud cloud-2" aria-hidden="true"></div>
+    <div class="cloud cloud-3" aria-hidden="true"></div>
+    <div class="cloud cloud-4" aria-hidden="true"></div>
+
+    <div class="bird-flock" aria-hidden="true">
+      <div class="bird" style="top: 10%; --size: 58px; --dur: 22s; --delay: -2s; --flap: 0.68s;">
+        <svg viewBox="0 0 84 46">
+          <g class="wing-left"><path d="M42 22 C30 8, 13 6, 3 19 C14 17, 25 20, 36 27 Z" fill="var(--bird-stroke)" /></g>
+          <g class="wing-right"><path d="M42 22 C54 8, 71 6, 81 19 C70 17, 59 20, 48 27 Z" fill="var(--bird-stroke)" /></g>
+          <ellipse cx="42" cy="24" rx="7" ry="4.5" fill="var(--bird-stroke)" />
+          <polygon points="49,23 56,25 49,27" fill="#F59E0B" />
+        </svg>
+      </div>
+      <div class="bird" style="top: 17%; --size: 46px; --dur: 25s; --delay: -7s; --flap: 0.62s;">
+        <svg viewBox="0 0 84 46">
+          <g class="wing-left"><path d="M42 22 C30 8, 13 6, 3 19 C14 17, 25 20, 36 27 Z" fill="var(--bird-stroke)" /></g>
+          <g class="wing-right"><path d="M42 22 C54 8, 71 6, 81 19 C70 17, 59 20, 48 27 Z" fill="var(--bird-stroke)" /></g>
+          <ellipse cx="42" cy="24" rx="7" ry="4.5" fill="var(--bird-stroke)" />
+          <polygon points="49,23 56,25 49,27" fill="#F59E0B" />
+        </svg>
+      </div>
+      <div class="bird" style="top: 24%; --size: 52px; --dur: 28s; --delay: -12s; --flap: 0.74s;">
+        <svg viewBox="0 0 84 46">
+          <g class="wing-left"><path d="M42 22 C30 8, 13 6, 3 19 C14 17, 25 20, 36 27 Z" fill="var(--bird-stroke)" /></g>
+          <g class="wing-right"><path d="M42 22 C54 8, 71 6, 81 19 C70 17, 59 20, 48 27 Z" fill="var(--bird-stroke)" /></g>
+          <ellipse cx="42" cy="24" rx="7" ry="4.5" fill="var(--bird-stroke)" />
+          <polygon points="49,23 56,25 49,27" fill="#F59E0B" />
+        </svg>
+      </div>
+      <div class="bird" style="top: 32%; --size: 38px; --dur: 32s; --delay: -18s; --flap: 0.58s;">
+        <svg viewBox="0 0 84 46">
+          <g class="wing-left"><path d="M42 22 C30 8, 13 6, 3 19 C14 17, 25 20, 36 27 Z" fill="var(--bird-stroke)" /></g>
+          <g class="wing-right"><path d="M42 22 C54 8, 71 6, 81 19 C70 17, 59 20, 48 27 Z" fill="var(--bird-stroke)" /></g>
+          <ellipse cx="42" cy="24" rx="7" ry="4.5" fill="var(--bird-stroke)" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="lighthouse-beam" aria-hidden="true"></div>
+    <svg class="lighthouse" viewBox="0 0 64 126" aria-hidden="true">
+      <rect x="20" y="28" width="24" height="82" rx="4" fill="#F8FAFC" />
+      <rect x="22" y="48" width="20" height="14" fill="#EF4444" />
+      <rect x="21" y="78" width="22" height="14" fill="#EF4444" />
+      <polygon points="18,28 32,8 46,28" fill="#0C4A6E" />
+      <rect x="12" y="108" width="40" height="12" rx="4" fill="#082F49" />
+    </svg>
+
+    <svg class="sailboat" viewBox="0 0 80 60" aria-hidden="true">
+      <polygon points="38,8 38,40 62,40" fill="rgba(255,255,255,0.92)" />
+      <polygon points="35,16 35,40 18,40" fill="rgba(224,242,254,0.84)" />
+      <line x1="37" y1="6" x2="37" y2="44" stroke="#F8FAFC" stroke-width="2.2" />
+      <path d="M10,43 Q40,56 72,43 L64,53 L18,53 Z" fill="#0C4A6E" />
+    </svg>
+
+    <div class="container cover-page" id="cover">
+      <div class="glass-card cover-card">
+        <div class="cover-halo" aria-hidden="true"></div>
+        <span class="corner-ribbon">K71 • HÓA HỌC</span>
+        <div class="cover-kicker">🕊️ Digital Portfolio • HUS – VNU</div>
+        <h2 class="cover-title">Vũ Nhật Thành</h2>
+        <div class="cover-subtitle">Portfolio Kỹ thuật số</div>
+        <div class="cover-actions">
+          <a href="#about" class="btn btn-primary">Khám phá portfolio</a>
+          <a href="#projects" class="btn btn-ghost">Xem dự án</a>
+        </div>
+        <svg class="cover-wave-accent" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="var(--accent)" d="M0,64 C260,18 480,114 760,64 C1040,14 1260,104 1440,56 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="container hero-grid" id="about">
+      <div class="glass-card" style="padding: 34px;">
+        <span class="corner-ribbon">HỒ SƠ HỌC TẬP</span>
+        <div class="hero-badge">Portfolio Kỹ thuật số • Nhập môn Công nghệ số &amp; Ứng dụng AI</div>
+        <h1>Vũ Nhật Thành</h1>
+        <p class="hero-lead">
+          Sinh viên ngành Hóa học tại Trường Đại học Khoa học Tự nhiên - ĐHQG Hà Nội. Trang portfolio hệ thống hóa các bài tập thành phần theo đúng lộ trình học phần và lưu trữ minh chứng số rõ ràng.
+        </p>
+
+        <div class="objective-box">
+          <h2>I. Mục tiêu</h2>
+          <p>
+            Tổng hợp và thể hiện kiến thức, kỹ năng đã học được từ môn “Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo” thông qua việc xây dựng một Portfolio Kỹ thuật số (Digital Portfolio) tích hợp các bài tập từ các chương vào một sản phẩm thống nhất.
+          </p>
+        </div>
+
+        <div class="goals-grid">
+          <div class="goal-card">
+            <h3>Mục tiêu và định hướng</h3>
+            <p>Thành thạo các kỹ năng, đặc biệt là kỹ năng số để ứng dụng vào công việc sau này, không chỉ gói gọn trong ngành hóa học.</p>
+          </div>
+          <div class="goal-card">
+            <h3>Mục tiêu của Portfolio</h3>
+            <p>Thể hiện các kỹ năng số đã được học.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="glass-card profile-card">
+        <span class="corner-ribbon">SPOTLIGHT</span>
+
+        <div class="spotlight-banner">
+          <div class="spotlight-photo-box" onclick="openStudentPhotoModal()" title="Nhấn để phóng to ảnh">
+            <img id="studentSpotlightImg" src="image-Photoroom_2.jpg" alt="Ảnh nổi bật của sinh viên Vũ Nhật Thành" />
+          </div>
+          <div class="spotlight-caption">
+            <div>
+              <div class="profile-name">Vũ Nhật Thành</div>
+              <div class="profile-role">K71 • Hóa học • ĐHQG Hà Nội</div>
+            </div>
+            <button type="button" class="btn btn-glass" onclick="openStudentPhotoModal()">Phóng to</button>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row"><span class="info-label">Họ và tên</span><span class="info-value">Vũ Nhật Thành</span></div>
+          <div class="info-row"><span class="info-label">MSSV</span><span class="info-value">26001120</span></div>
+          <div class="info-row"><span class="info-label">Khóa</span><span class="info-value">K71</span></div>
+          <div class="info-row"><span class="info-label">Ngành học</span><span class="info-value">Hóa học</span></div>
+          <div class="info-row"><span class="info-label">Sở thích</span><span class="info-value">Chơi game, bóng chuyền</span></div>
+        </div>
+
+        <div class="pill-row">
+          <span class="pill">Thiết bị ngoại vi</span>
+          <span class="pill">Khai thác dữ liệu</span>
+          <span class="pill">Tổng quan AI</span>
+          <span class="pill">Hợp tác số</span>
+          <span class="pill">Nội dung số</span>
+          <span class="pill">Liêm chính học thuật</span>
+        </div>
+
+        <div class="metrics-2">
+          <div class="metric-box"><div class="metric-val">6/6</div><div class="metric-lbl">Bài tập thành phần</div></div>
+          <div class="metric-box"><div class="metric-val">K71</div><div class="metric-lbl">Khóa đào tạo</div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wave-divider" aria-hidden="true">
+    <svg class="wave-back" viewBox="0 0 1440 128" preserveAspectRatio="none"><path fill="rgba(56, 189, 248, 0.45)" d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,128 L0,128 Z"></path></svg>
+    <svg class="wave-mid" viewBox="0 0 1440 128" preserveAspectRatio="none"><path fill="rgba(2, 132, 199, 0.65)" d="M0,78 C280,20 560,118 840,68 C1120,18 1280,104 1440,70 L1440,128 L0,128 Z"></path></svg>
+    <svg class="wave-front" viewBox="0 0 1440 128" preserveAspectRatio="none">
+      <path fill="var(--ocean-surface)" d="M0,84 C300,26 540,124 840,72 C1120,24 1280,106 1440,72 L1440,128 L0,128 Z"></path>
+      <path fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="3" d="M0,84 C300,26 540,124 840,72 C1120,24 1280,106 1440,72"></path>
+    </svg>
+  </div>
+
+  <section class="ocean-section" id="projects">
+    <canvas class="shimmer-canvas" id="shimmerCanvas"></canvas>
+    <div class="sea-ripples" aria-hidden="true"></div>
+
+    <div class="fish-school" aria-hidden="true">
+      <div class="fish swim-right" style="top: 8%; --size: 76px; --dur: 21s; --delay: -4s; --tail: 0.42s;">
+        <svg viewBox="0 0 96 54"><polygon class="tail" points="22,27 4,11 9,27 4,43" fill="#38BDF8" /><path d="M20 27 Q48 6 82 27 Q48 48 20 27 Z" fill="#F97316" /><circle cx="71" cy="24" r="3.4" fill="#0F172A" /></svg>
+      </div>
+      <div class="fish swim-left" style="top: 34%; --size: 64px; --dur: 25s; --delay: -11s; --tail: 0.38s;">
+        <svg viewBox="0 0 96 54"><polygon class="tail" points="22,27 4,11 9,27 4,43" fill="#FDE047" /><path d="M20 27 Q48 7 82 27 Q48 47 20 27 Z" fill="#22D3EE" /><circle cx="71" cy="24" r="3.2" fill="#0F172A" /></svg>
+      </div>
+      <div class="fish swim-right" style="top: 66%; --size: 58px; --dur: 28s; --delay: -17s; --tail: 0.46s;">
+        <svg viewBox="0 0 96 54"><polygon class="tail" points="22,27 4,12 9,27 4,42" fill="#FB7185" /><path d="M20 27 Q48 9 82 27 Q48 45 20 27 Z" fill="#FBBF24" /><circle cx="71" cy="24" r="3" fill="#0F172A" /></svg>
+      </div>
+      <svg class="jellyfish" style="top: 19%; left: 5%; --jdur: 10s;" viewBox="0 0 60 80">
+        <path d="M10 34 Q30 4 50 34 Z" fill="rgba(244, 114, 182, 0.72)" />
+        <path d="M20 34 Q18 56 22 72 M30 34 Q32 60 28 76 M40 34 Q42 56 38 72" stroke="rgba(251, 207, 232, 0.88)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+      </svg>
+      <svg class="jellyfish" style="top: 56%; right: 5%; --jdur: 13s;" viewBox="0 0 60 80">
+        <path d="M10 34 Q30 4 50 34 Z" fill="rgba(125, 211, 252, 0.72)" />
+        <path d="M22 34 Q20 56 24 72 M32 34 Q34 60 30 76" stroke="rgba(224, 242, 254, 0.88)" stroke-width="2.4" fill="none" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Bước 2 • Hệ thống hóa kết quả</div>
+          <h2 class="section-title">Trang Dự án</h2>
+          <p class="section-sub">
+            Tổng hợp 6 bài tập thành phần theo lộ trình học phần, cùng mục Infographic và Video minh họa.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Lọc nội dung dự án">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (8)</button>
+        <button type="button" class="filter-btn" data-filter="digital">Nền tảng &amp; Dữ liệu</button>
+        <button type="button" class="filter-btn" data-filter="ai">AI &amp; Liêm chính</button>
+        <button type="button" class="filter-btn" data-filter="collab">Hợp tác &amp; Nội dung số</button>
+        <button type="button" class="filter-btn" data-filter="infographic">Infographic</button>
+        <button type="button" class="filter-btn" data-filter="video">Video</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+
+    <div class="seabed-decor" aria-hidden="true">
+      <div class="kelp" style="--h: 72px; --spd: 5.2s;"></div>
+      <div class="coral"></div>
+      <div class="starfish">⭐</div>
+      <div class="kelp" style="--h: 105px; --spd: 6.4s;"></div>
+      <div class="kelp" style="--h: 64px; --spd: 4.8s;"></div>
+      <div class="coral" style="background: rgba(251, 146, 60, 0.65);"></div>
+      <div class="starfish">🌟</div>
+      <div class="kelp" style="--h: 96px; --spd: 5.9s;"></div>
+      <div class="kelp" style="--h: 82px; --spd: 6.8s;"></div>
+    </div>
+  </section>
+
+  <section class="summary-section" id="summary">
+    <div class="fish-school" aria-hidden="true">
+      <div class="fish swim-left" style="top: 18%; --size: 66px; --dur: 24s; --delay: -6s; --tail: 0.4s;">
+        <svg viewBox="0 0 96 54"><polygon class="tail" points="22,27 4,11 9,27 4,43" fill="#7DD3FC" /><path d="M20 27 Q48 7 82 27 Q48 47 20 27 Z" fill="#34D399" /><circle cx="71" cy="24" r="3.2" fill="#0F172A" /></svg>
+      </div>
+      <div class="fish swim-right" style="top: 72%; --size: 52px; --dur: 29s; --delay: -13s; --tail: 0.45s;">
+        <svg viewBox="0 0 96 54"><polygon class="tail" points="22,27 4,12 9,27 4,42" fill="#FDE047" /><path d="M20 27 Q48 9 82 27 Q48 45 20 27 Z" fill="#F472B6" /><circle cx="71" cy="24" r="3" fill="#0F172A" /></svg>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="summary-panel">
+        <div class="section-kicker">Bước 3 • Hoàn thiện Portfolio</div>
+        <h2 class="section-title">Trang Tổng kết</h2>
+        <p class="section-sub">Chia sẻ trải nghiệm, kiến thức cốt lõi và những điểm đáng nhớ khi thực hiện dự án Portfolio cá nhân.</p>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>Trải nghiệm &amp; cảm nhận</h3>
+            <p>Quá trình xây dựng Portfolio giúp tôi rèn thói quen lưu trữ có cấu trúc, đối chiếu minh chứng thay vì làm rời rạc từng bài tập nhỏ, đồng thời nhìn rõ sự tiến bộ qua từng mô-đun.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Kiến thức &amp; kỹ năng trọng tâm</h3>
+            <p>Nắm vững thiết bị ngoại vi, khai thác dữ liệu học thuật, tổng quan AI, hợp tác trong môi trường số, sáng tạo nội dung số và giữ liêm chính học thuật.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Điểm đặc biệt &amp; thách thức</h3>
+            <p>Điểm đặc biệt là kết nối kỹ năng số với tư duy khoa học; thách thức lớn nhất là kiểm chứng đầu ra AI và trình bày minh chứng gọn, dễ tra cứu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Vũ Nhật Thành • MSSV: 26001120 • K71 • Ngành Hóa học • Trường Đại học Khoa học Tự nhiên - ĐHQG Hà Nội
+    <svg class="footer-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#7DD3FC" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"></path>
+    </svg>
+  </footer>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div id="modalCode" style="font-size:0.8rem;font-weight:800;color:var(--accent-strong);margin-bottom:4px;"></div>
+          <h3 id="modalTitle" style="font-size:1.3rem;font-weight:800;"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-block" id="modalObjBlock"><h4>Mục tiêu</h4><p id="modalObjective"></p></div>
+      <div class="modal-block" id="modalSumBlock"><h4>Mô tả</h4><p id="modalSummary"></p></div>
+      <div class="modal-block modal-media" id="modalMediaWrap" style="display:none;">
+        <h4>Minh chứng trực quan</h4>
+        <div id="modalMediaContent"></div>
+      </div>
+      <a class="modal-drive-link" id="modalDriveLink" href="#" target="_blank" rel="noopener noreferrer">🔗 Mở liên kết</a>
+    </div>
+  </div>
+
+  <script>
+    const STUDENT_PHOTO_SRC = "image-Photoroom_2.jpg";
+    const INFOGRAPHIC_IMAGE_SRC = "7b6b3972-2b62-4684-8b45-2518352a3fc5_2.webp";
+
+    const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/ev8L-r4ak_s";
+    const YOUTUBE_WATCH_URL = "https://www.youtube.com/watch?v=ev8L-r4ak_s";
+
+    window.openStudentPhotoModal = function() {
+      document.getElementById("modalCode").textContent = "Sinh viên • HUS – VNU";
+      document.getElementById("modalTitle").textContent = "Vũ Nhật Thành";
+      document.getElementById("modalObjBlock").style.display = "block";
+      document.getElementById("modalSumBlock").style.display = "block";
+      document.getElementById("modalObjective").textContent = "K71 • Ngành Hóa học • MSSV: 26001120";
+      document.getElementById("modalSummary").textContent = "Sở thích: Chơi game, bóng chuyền.";
+      const mediaWrap = document.getElementById("modalMediaWrap");
+      const mediaContent = document.getElementById("modalMediaContent");
+      mediaWrap.style.display = "block";
+      mediaContent.innerHTML = `<img src="${STUDENT_PHOTO_SRC}" alt="Ảnh sinh viên Vũ Nhật Thành" />`;
+      document.getElementById("modalDriveLink").style.display = "none";
+      document.getElementById("detailModal").classList.add("open");
+    };
+
+    const assignments = [
+      { id: 1, code: "Bài 1", category: "digital", categoryLabel: "Phần cứng & Hệ thống", module: "Chương 1 • Thiết bị & vận hành", title: "Máy tính và các thiết bị ngoại vi", objective: "Trình bày cấu trúc thư mục tối ưu, quy tắc đặt tên tệp và thao tác quản lý tập tin cơ bản trên máy tính.", summary: "Thực hành tổ chức thư mục, phân loại thiết bị vào/ra và thao tác lưu trữ chuẩn hóa.", driveUrl: "https://drive.google.com/file/d/1YNAl9NE0zS9jVm8jMvCXaTTJT7a91oOU/view?usp=sharing" },
+      { id: 2, code: "Bài 2", category: "digital", categoryLabel: "Thông tin học thuật", module: "Chương 2 • Tìm kiếm & đánh giá nguồn", title: "Khai thác dữ liệu và thông tin", objective: "Trình bày kết quả tìm kiếm học thuật bằng toán tử nâng cao và đánh giá độ tin cậy nguồn tin.", summary: "Tổng hợp, đối chiếu và đánh giá độ tin cậy các tài liệu khoa học phục vụ nghiên cứu.", driveUrl: "https://drive.google.com/file/d/1fO3uIBdNNnGxAcpGkUKfKxyBjr7dsBmk/view?usp=sharing" },
+      { id: 3, code: "Bài 3", category: "ai", categoryLabel: "Trí tuệ nhân tạo", module: "Chương 3 • Nền tảng & Prompt AI", title: "Tổng quan về Trí tuệ nhân tạo", objective: "Xây dựng prompt có vai trò, ngữ cảnh, ràng buộc và kiểm chứng đầu ra trong học tập.", summary: "So sánh hiệu quả câu lệnh và đánh giá độ chính xác phản hồi của mô hình AI.", driveUrl: "https://drive.google.com/file/d/1unNtDLbHA3NW2nIHC-zefielYpVkX4Es/view?usp=sharing" },
+      { id: 4, code: "Bài 4", category: "collab", categoryLabel: "Cộng tác số", module: "Chương 4 • Làm việc nhóm trực tuyến", title: "Giao tiếp và hợp tác trong môi trường số", objective: "Vận hành quy trình làm việc nhóm trực tuyến, phân công nhiệm vụ và kiểm soát phiên bản.", summary: "Điều phối trao đổi, lưu trữ dùng chung và tổng hợp tiến độ nhóm hiệu quả.", driveUrl: "https://drive.google.com/file/d/13W0yq0iltSZ0AAGCO_9Pm4XwRB91QSUQ/view?usp=sharing" },
+      { id: 5, code: "Bài 5", category: "collab", categoryLabel: "AI tạo sinh", module: "Chương 5 • Trực quan hóa & thiết kế", title: "Sáng tạo nội dung số", objective: "Kết hợp công cụ số để minh họa ý tưởng, tóm tắt tài liệu và nâng cao tính trực quan.", summary: "Xây dựng sản phẩm truyền thông khoa học có cấu trúc và biên tập hậu kỳ.", driveUrl: "https://drive.google.com/file/d/1N8Ahr5Os9s3qBx1eyrAtn9hC8-1NZ_3t/view?usp=sharing" },
+      { id: 6, code: "Bài 6", category: "ai", categoryLabel: "Liêm chính AI", module: "Chương 6 • Đạo đức & trách nhiệm", title: "An toàn và liêm chính học thuật trong môi trường số", objective: "Xây dựng nguyên tắc minh bạch hóa mức độ sử dụng AI, bảo mật dữ liệu và trích dẫn hợp lệ.", summary: "Rà soát rủi ro quyền riêng tư, bản quyền và khai báo trách nhiệm học thuật.", driveUrl: "https://drive.google.com/file/d/1TcvsIe6EGOBjoB4yu-1oX-YvGYAxR5gA/view?usp=sharing" },
+      {
+        id: 7,
+        code: "Infographic",
+        category: "infographic",
+        categoryLabel: "Trực quan hóa",
+        module: "Cẩm nang Liêm chính Học thuật • ĐHQGHN",
+        title: "Sử dụng AI có trách nhiệm trong học thuật",
+        objective: "Trình bày trực quan qua infographic.",
+        summary: "Minh chứng infographic về liêm chính học thuật.",
+        imageUrl: INFOGRAPHIC_IMAGE_SRC,
+        driveUrl: ""
+      },
+      {
+        id: 8,
+        code: "Video",
+        category: "video",
+        categoryLabel: "Đa phương tiện",
+        module: "Minh họa trực quan • YouTube",
+        title: "Video giới thiệu & tổng hợp học phần",
+        objective: "Truyền tải nội dung trực quan qua video ngắn dễ tiếp cận.",
+        summary: "Video trình bày tổng quan kiến thức và ứng dụng thực tiễn của học phần.",
+        videoEmbedUrl: YOUTUBE_EMBED_URL,
+        driveUrl: YOUTUBE_WATCH_URL
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("detailModal");
+    const modalClose = document.getElementById("modalClose");
+
+    function renderProjects(filter = "all") {
+      const list = filter === "all" ? assignments : assignments.filter(a => a.category === filter);
+      projectsGrid.innerHTML = list.map(item => {
+        const mediaHtml = item.imageUrl
+          ? `<div class="media-thumb"><img src="${item.imageUrl}" alt="${item.title}" onclick="openDetail(${item.id})" /></div>`
+          : item.videoEmbedUrl
+            ? `<div class="video-frame"><iframe src="${item.videoEmbedUrl}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+            : "";
+
+        const linkHtml = item.driveUrl
+          ? `<a class="drive-link" href="${item.driveUrl}" target="_blank" rel="noopener noreferrer">${item.category === "video" ? "▶ Xem trên YouTube" : "🔗 Google Drive"}</a>`
+          : "";
+
+        return `
+          <article class="project-card">
+            <div>
+              <div class="project-top">
+                <span class="project-code">${item.code}</span>
+                <span class="project-cat">${item.categoryLabel}</span>
+              </div>
+              <h3 class="project-title">${item.title}</h3>
+              <div class="project-module">${item.module}</div>
+              <p class="project-desc">${item.summary}</p>
+              ${mediaHtml}
+              ${linkHtml}
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-glass" onclick="openDetail(${item.id})">Xem chi tiết</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openDetail = function(id) {
+      const item = assignments.find(a => a.id === id);
+      if (!item) return;
+      document.getElementById("modalCode").textContent = `${item.code} • ${item.module}`;
+      document.getElementById("modalTitle").textContent = item.title;
+
+      const objBlock = document.getElementById("modalObjBlock");
+      const sumBlock = document.getElementById("modalSumBlock");
+      const mediaWrap = document.getElementById("modalMediaWrap");
+      const mediaContent = document.getElementById("modalMediaContent");
+
+      if (item.category === "infographic") {
+        objBlock.style.display = "none";
+        sumBlock.style.display = "none";
+        mediaWrap.style.display = "block";
+        mediaContent.innerHTML = `<img src="${item.imageUrl}" alt="${item.title}" />`;
+      } else {
+        objBlock.style.display = "block";
+        sumBlock.style.display = "block";
+        document.getElementById("modalObjective").textContent = item.objective;
+        document.getElementById("modalSummary").textContent = item.summary;
+        if (item.videoEmbedUrl) {
+          mediaWrap.style.display = "block";
+          mediaContent.innerHTML = `<div class="video-frame" style="margin-top:0;"><iframe src="${item.videoEmbedUrl}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        } else {
+          mediaWrap.style.display = "none";
+          mediaContent.innerHTML = "";
+        }
+      }
+
+      const driveLink = document.getElementById("modalDriveLink");
+      if (item.driveUrl) {
+        driveLink.href = item.driveUrl;
+        driveLink.textContent = item.category === "video" ? "▶ Mở video trên YouTube" : "🔗 Mở trên Google Drive";
+        driveLink.style.display = "inline-flex";
+      } else {
+        driveLink.style.display = "none";
+      }
+      modal.classList.add("open");
+    };
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDay = html.dataset.theme === "day";
+      html.dataset.theme = isDay ? "golden" : "day";
+      themeIcon.textContent = isDay ? "🌅" : "☀️";
+      themeLabel.textContent = isDay ? "Hoàng hôn" : "Bình minh";
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+
+    const canvas = document.getElementById("shimmerCanvas");
+    const ctx = canvas.getContext("2d");
+    const bubbles = Array.from({ length: 48 }, () => ({
+      x: Math.random(), y: Math.random(), r: 1.5 + Math.random() * 4.4, v: 0.0004 + Math.random() * 0.0009, a: 0.16 + Math.random() * 0.38
+    }));
+
+    function drawSea() {
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = canvas.offsetHeight;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < 6; i++) {
+        const x = w * (0.1 + i * 0.16);
+        const grad = ctx.createLinearGradient(x, 0, x + 95, h * 0.75);
+        grad.addColorStop(0, "rgba(255,255,255,0.16)");
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(x, 0); ctx.lineTo(x + 68, 0); ctx.lineTo(x + 215, h * 0.75); ctx.lineTo(x + 92, h * 0.75);
+        ctx.closePath(); ctx.fill();
+      }
+      bubbles.forEach(b => {
+        b.y -= b.v;
+        if (b.y < 0) { b.y = 1; b.x = Math.random(); }
+        ctx.beginPath(); ctx.arc(b.x * w, b.y * h, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 242, 254, ${b.a})`; ctx.fill();
+      });
+      requestAnimationFrame(drawSea);
+    }
+    drawSea();
+
+    const depthFill = document.getElementById("depthFill");
+    const depthText = document.getElementById("depthText");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sections = ["cover", "about", "projects", "summary"].map(id => document.getElementById(id));
+
+    function onScroll() {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      depthFill.style.height = `${pct}%`;
+      depthText.textContent = `${Math.round(pct * 2)}m`;
+      const currentPos = window.scrollY + 180;
+      let activeId = "cover";
+      sections.forEach(sec => { if (sec && sec.offsetTop <= currentPos) activeId = sec.id; });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    renderProjects();
+    onScroll();
+  </script>
+</body>
+</html>
